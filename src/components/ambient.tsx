@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from 'react';
-import { iconAt, thumbOf } from '@/lib/thumb';
+import { thumbOf } from '@/lib/thumb';
 import { usePlayer } from './player/player-provider';
 
 /**
@@ -9,7 +9,7 @@ import { usePlayer } from './player/player-provider';
  *
  * サムネイルそのものをぼかして敷くのは改変にあたり、YouTube の規約で使えない。ここでは絵から
  * 主な色を2つ計算し、その色だけで背景を作る。絵はどこにも描かない。
- * 色を読むには、読み取りを許された画像が要る。YouTube のサムネイル（i.ytimg.com）とアイコン（yt3.ggpht.com）は
+ * 色を読むには、読み取りを許された画像が要る。YouTube のサムネイル（i.ytimg.com）は、無い動画の 404 も含めて
  * `Access-Control-Allow-Origin: *` を返す（2026-12-02 に確かめた）ので、crossOrigin を付けて直接読む。
  * 前は Next.js の画像変換（/_next/image）を通していたが、元の画像ごとに Vercel の変換の料金がかかっていた
  */
@@ -66,12 +66,16 @@ export function AmbientProvider({ children }: { children: ReactNode }) {
     const img = new Image();
     // 付けないと、キャンバスに描いた後に色を読み出せない（getImageData が例外になる）
     img.crossOrigin = 'anonymous';
-    // アイコンは小さい版で足りる。サムネイル（320×180）はそのまま
-    img.src = iconAt(image, 64);
+    img.src = image;
     img.onload = () => {
       const found = pickColors(img);
       cache.set(image, found);
       show(found ?? BRAND_COLORS);
+    };
+    // 読めなかったら差し色に戻す。前の画面の色を残さない
+    img.onerror = () => {
+      cache.set(image, null);
+      show(BRAND_COLORS);
     };
     return () => {
       cancelled = true;
