@@ -3,14 +3,9 @@ import type { NextConfig } from 'next';
 import './src/env';
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: 'i.ytimg.com', pathname: '/vi/**' },
-      // チャンネルのアイコン
-      { protocol: 'https', hostname: 'yt3.ggpht.com' },
-      { protocol: 'https', hostname: 'yt3.googleusercontent.com' },
-    ],
-  },
+  // YouTube のサムネイルとアイコンは Vercel の画像変換を通さず、ブラウザが YouTube から直接読む（FadeImage・ambient.tsx）。
+  // 変換は元の画像×幅ごとに料金がかかり、2026-11 の Janify の費用の大半だった。
+  // remotePatterns を置かないので、/_next/image で外の画像を変換させることもできない
   async headers() {
     return [
       {

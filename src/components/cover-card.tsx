@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { QueueItem } from '@/lib/catalog';
+import { iconAt } from '@/lib/thumb';
 import { AlbumPlayButton } from './album-play-button';
 import { FadeImage } from './fade-image';
 import { NowPlaying } from './now-playing';
@@ -44,7 +45,8 @@ export function CoverCard({
           <div className="relative aspect-square overflow-hidden rounded-full bg-surface">
             {cover ? (
               <FadeImage
-                src={cover}
+                // 画像変換を通さないので、カードの大きさ（最大 180px）の2倍の版を YouTube から直接取る
+                src={iconAt(cover, 384)}
                 alt=""
                 fill
                 loading={eager ? 'eager' : 'lazy'}

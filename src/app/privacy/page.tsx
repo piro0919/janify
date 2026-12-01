@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'プライバシーポリシー' };
 
 export default function PrivacyPage() {
   return (
-    <Legal title="プライバシーポリシー" updated="2026年10月7日">
+    <Legal title="プライバシーポリシー" updated="2026年12月2日">
       <p>
         Janify（以下「本サイト」）は、{OPERATOR}
         が運営しています。本サイトでの利用者の情報の扱いを、次のとおり定めます。
@@ -37,7 +37,10 @@ export default function PrivacyPage() {
       <p>
         本サイトは YouTube API Services を使い、YouTube
         の動画を埋め込んで再生しています。動画を表示・再生すると、YouTube と Google が、Cookie
-        などを使って利用者の情報を集めることがあります。その扱いは、次の規約とポリシーに従います。
+        などを使って利用者の情報を集めることがあります。また、動画のサムネイルとチャンネルのアイコンは、ページを開いたときにお使いのブラウザが
+        YouTube のサーバー（i.ytimg.com・yt3.ggpht.com など）から直接読み込みます。このとき、IP
+        アドレスやブラウザの種類などが YouTube
+        に送られます。その扱いは、次の規約とポリシーに従います。
       </p>
       <ul>
         <li>

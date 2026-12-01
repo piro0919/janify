@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from 'react';
-import { thumbOf } from '@/lib/thumb';
+import { iconAt, thumbOf } from '@/lib/thumb';
 import { usePlayer } from './player/player-provider';
 
 /**
@@ -9,8 +9,9 @@ import { usePlayer } from './player/player-provider';
  *
  * サムネイルそのものをぼかして敷くのは改変にあたり、YouTube の規約で使えない。ここでは絵から
  * 主な色を2つ計算し、その色だけで背景を作る。絵はどこにも描かない。
- * 色を読むには同じドメインの画像が要るので、Next.js の画像変換（/_next/image）を通して小さく読む。
- * YouTube のサーバーへ取りに行くのは、表示しているサムネイルと同じく画像変換の側だけ
+ * 色を読むには、読み取りを許された画像が要る。YouTube のサムネイル（i.ytimg.com）とアイコン（yt3.ggpht.com）は
+ * `Access-Control-Allow-Origin: *` を返す（2026-12-02 に確かめた）ので、crossOrigin を付けて直接読む。
+ * 前は Next.js の画像変換（/_next/image）を通していたが、元の画像ごとに Vercel の変換の料金がかかっていた
  */
 
 /** 色が決まらないとき（何も流していないときなど）に敷く、Janify の差し色のグラデーション */
@@ -63,8 +64,10 @@ export function AmbientProvider({ children }: { children: ReactNode }) {
       return;
     }
     const img = new Image();
-    // 画像変換が受け付ける幅（imageSizes）と画質（75）に合わせる
-    img.src = `/_next/image?url=${encodeURIComponent(image)}&w=64&q=75`;
+    // 付けないと、キャンバスに描いた後に色を読み出せない（getImageData が例外になる）
+    img.crossOrigin = 'anonymous';
+    // アイコンは小さい版で足りる。サムネイル（320×180）はそのまま
+    img.src = iconAt(image, 64);
     img.onload = () => {
       const found = pickColors(img);
       cache.set(image, found);

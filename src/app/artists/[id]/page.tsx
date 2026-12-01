@@ -12,6 +12,7 @@ import { albumsOf, artists, coverOf, findArtist, singlesOf, songsOf } from '@/li
 import { SITE_URL } from '@/lib/site';
 import { Heading } from '@/components/heading';
 import { canonical } from '@/lib/site';
+import { iconAt } from '@/lib/thumb';
 
 export function generateStaticParams() {
   return artists.map((a) => ({ id: a.id }));
@@ -53,11 +54,13 @@ export default async function ArtistPage({ params }: PageProps<'/artists/[id]'>)
       <div className="flex items-center gap-3 pt-4">
         {artist.icon && (
           // チャンネルのアイコン。並べると見出しより目立たないよう、小さめに出す
+          // 画像変換は通さず、出す大きさ（96px）の2倍の版を YouTube から直接取る
           <Image
-            src={artist.icon}
+            src={iconAt(artist.icon, 192)}
             alt=""
             width={96}
             height={96}
+            unoptimized
             preload
             className="size-16 shrink-0 rounded-full bg-surface object-cover sm:size-24"
           />
