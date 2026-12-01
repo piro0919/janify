@@ -180,6 +180,7 @@ Notion の「曲」の「動画」列は MV・音源・非公式の3つ。「You
   - 2回目の途中、YouTube が 500 backendError を返して止まった。`scripts/lib/youtube.ts` は 5xx を3回までやり直す
 - 非公式の検索は、1本の動画を別の曲にも返すことがある（THE GOOD-BYE の「GOING DOWN」に「僕色に染めて～GOING DOWN」の動画）。`notion:videos` は、同じアルバムで Notion にすでに入っているか公式で当てる動画を、非公式では当てない
 - Notion で手で動画を外した行: THE GOOD-BYE「GOING DOWN」（上の理由）、フォーリーブス『スーパー・プレゼント』の「YO-YO」（「YO YO~DANCE TO THE MUSIC」の動画が「DANCE TO THE MUSIC」と重なった）、V6『Musicmind』の「ユメニアイニ」（公式の照合が「ユメニアイニ (V6 ver.)」の音源を当てていて、同じアルバムの「ユメニアイニ"V6 ver."」と重なった）。公式の照合は上の決まりで止まらないので、ユメニアイニは `scripts/video-skip.json` に挙げて埋め直さないようにしてある
+- 2026-12-02: `youtube:check` が 11-02 から落ち続けていたので、流せなくなった非公式の動画15本（40行）を Notion で外した（「YouTube」と「動画」を空にし、「掲載」は残す）。埋め直されないよう、`data/raw/unofficial.json` の `songs` からも15曲を消した（`searched` には残すので検索し直さない）。動画が1本も無くなったシングル2枚（SMAP「しようよ」・少年隊「バラードのように眠れ」）は書き出しから消えた
 - Owler のジョブ `janify-unofficial` が、毎日17時半に `scripts/daily-unofficial.sh` を呼んでいた。検索が終わったので 2026-11-12 に外した。`pnpm wiki:albums` で曲を足したら、`pnpm youtube:unofficial` を手で流す
   - 回し直すなら、Owler に `scripts/daily-unofficial.sh` を毎日17時半で登録する。記録は `data/raw/unofficial.log` に足される
   - 検索の枠は太平洋時間の0時（日本時間の16〜17時）に戻る
