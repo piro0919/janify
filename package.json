@@ -55,7 +55,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.2",
     "eslint-config-prettier": "^10.2.0",
-    "knip": "^6.56.0",
+    "knip": "^6.56.2",
     "lefthook": "^2.3.3",
     "prettier": "^3.10.3",
     "schema-dts": "^2.1.0",
